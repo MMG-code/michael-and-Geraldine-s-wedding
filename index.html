@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael and Geraldine RSVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Plan: a pale card on a dusty mauve envelope, hydrangea corners, sage leaves, soft gold hairline frame, script names over spaced small caps. */
+:root{
+  --envelope:#d9c1c4;
+  --paper:#fcf8f5;
+  --mauve:#b98791;
+  --mauve-deep:#7e4f5c;
+  --sage:#9aa68a;
+  --olive:#56623f;
+  --gold:#b99a5e;
+  --gold-soft:#dcc89b;
+  --ink:#4a3f41;
+  --line:#e6d3d5;
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --caps:"Cormorant SC","Cormorant Garamond",Georgia,serif;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--envelope);background-image:linear-gradient(160deg,#e3cfd1 0%,#d3b8bc 100%);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;min-height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 56px}
+.card{position:relative;overflow:hidden;background:var(--paper);box-shadow:0 22px 44px -26px rgba(86,48,60,.55)}
+.card::after{content:"";position:absolute;inset:12px;border:1px solid var(--gold);opacity:.75;pointer-events:none}
+.card::before{content:"";position:absolute;inset:16px;border:1px solid var(--gold-soft);opacity:.7;pointer-events:none}
+.florals{display:block;width:100%;height:auto;pointer-events:none}
+.invite{text-align:center}
+.invite .body{padding:0 34px;margin-top:-6px}
+.lead{margin:0;font-family:var(--caps);font-size:15px;letter-spacing:.2em;color:var(--mauve-deep);line-height:1.7}
+.names{margin:6px 0 0;font-family:var(--script);font-weight:400;font-size:clamp(54px,16vw,78px);line-height:.95;color:var(--gold);text-wrap:balance}
+.names .and{display:block;margin:2px 0;font-family:var(--caps);font-size:15px;letter-spacing:.3em;color:var(--mauve-deep)}
+.names .and::before,.names .and::after{content:"-";margin:0 .6em;color:var(--gold)}
+.when{margin:20px 0 0;font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.25;color:var(--mauve-deep)}
+.reply-by{margin:12px 0 0;font-family:var(--caps);font-size:15px;letter-spacing:.18em;color:var(--olive)}
+.reply-by b{font-weight:600}
+</style>
+<main class="wrap">
+  <section class="card invite" aria-labelledby="couple">
+    <svg class="florals" id="fTop" viewBox="0 0 400 170" aria-hidden="true"></svg>
+    <div class="body">
+      <p class="lead">Invite you to share in the<br>celebration of their marriage</p>
+      <h1 class="names" id="couple">Michael<span class="and">and</span>Geraldine</h1>
+      <p class="when">Saturday<br>12 June 2027</p>
+      <p class="reply-by">Kindly reply by <b>10 May 2027</b></p>
+    </div>
+    <svg class="florals" id="fBottom" viewBox="0 0 400 130" aria-hidden="true"></svg>
+  </section>
+
+<style>
+.form-card{margin-top:18px;padding:40px 26px 38px}
+.form-card h2,.send-card h2{margin:0 0 4px;text-align:center;font-family:var(--script);font-weight:400;font-size:42px;line-height:1.1;color:var(--gold)}
+.lede{margin:0 0 26px;text-align:center;font-family:var(--serif);font-size:18px;color:var(--mauve-deep)}
+.field{position:relative;margin:0 0 22px;border:0;padding:0;min-width:0}
+.field>label,.field>legend{display:block;margin:0 0 7px;padding:0;font-family:var(--caps);font-size:15px;letter-spacing:.16em;color:var(--mauve-deep);font-weight:600}
+.opt{text-transform:none;letter-spacing:.04em;color:#8b7d7f;font-weight:500}
+.hint{display:block;margin:6px 0 0;font-size:13px;color:#7d7072}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:0;padding:12px 13px}
+input[type=text]::placeholder,textarea::placeholder{color:#a99b9d}
+textarea{min-height:92px;resize:vertical}
+input[type=text]:focus-visible,textarea:focus-visible,.choice input:focus-visible+span,.chip input:focus-visible+span,.step button:focus-visible,.btn:focus-visible,.back:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative;display:block}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choice span{display:flex;align-items:center;justify-content:center;min-height:64px;padding:10px 8px;text-align:center;border:1px solid var(--gold-soft);background:#fff;font-family:var(--caps);font-size:16px;letter-spacing:.1em;font-weight:600;line-height:1.25;color:var(--olive);transition:background .15s,border-color .15s,color .15s}
+.choice input:checked+span{background:var(--olive);border-color:var(--olive);color:#fff}
+.choice input[value=no]:checked+span{background:var(--mauve-deep);border-color:var(--mauve-deep)}
+.step{display:flex;align-items:center;width:max-content;border:1px solid var(--gold-soft);background:#fff}
+.step button{width:50px;height:50px;border:0;background:transparent;font:inherit;font-size:22px;color:var(--mauve-deep);cursor:pointer}
+.step output{min-width:50px;text-align:center;font-family:var(--serif);font-size:28px;font-weight:600;color:var(--olive)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
+.chip input:checked+span{background:#f3e3e5;border-color:var(--mauve);color:var(--mauve-deep)}
+.note{margin:0 0 24px;padding:13px 15px;background:#f1f3ec;border-left:2px solid var(--sage);font-family:var(--serif);font-size:18px;line-height:1.4;color:var(--olive)}
+.btn{display:block;width:100%;padding:15px 18px;border:0;border-radius:0;background:var(--mauve-deep);color:#fff;font-family:var(--caps);font-size:17px;font-weight:600;letter-spacing:.18em;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:#673f4b}
+.btn.alt{margin-top:10px;background:transparent;color:var(--mauve-deep);border:1px solid var(--mauve)}
+.btn.alt:hover{background:#f3e3e5}
+.btn.green{background:var(--olive)}
+.btn.green:hover{background:#445034}
+.err{margin:0 0 14px;color:#9b1c36;font-size:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+  <section class="card form-card" id="formCard" aria-labelledby="formTitle">
+    <h2 id="formTitle">Will you join us?</h2>
+    <p class="lede" id="lede">It takes a minute. Your reply goes straight to the family on WhatsApp.</p>
+
+    <form id="rsvp" novalidate>
+      <fieldset class="field">
+        <legend>Your reply</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attend" value="yes"><span>Joyfully accepts</span></label>
+          <label class="choice"><input type="radio" name="attend" value="no"><span>Regretfully declines</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" autocomplete="name" placeholder="First and last name">
+      </div>
+
+      <div id="yesOnly" hidden>
+        <fieldset class="field">
+          <legend>How many are coming?</legend>
+          <div class="step">
+            <button type="button" id="minus" aria-label="One fewer guest">&minus;</button>
+            <output id="count" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="One more guest">+</button>
+          </div>
+          <span class="hint">Include yourself and any children who were invited.</span>
+        </fieldset>
+
+        <div class="field">
+          <label for="party">Names of everyone attending</label>
+          <textarea id="party" placeholder="One name per line"></textarea>
+        </div>
+
+        <p class="note">Dinner is a buffet with plenty of choice, including vegetarian options. You do not need to pick a meal.</p>
+
+        <fieldset class="field">
+          <legend>Dietary needs</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="diet" value="Vegetarian"><span>Vegetarian</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Vegan"><span>Vegan</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Gluten free"><span>Gluten free</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Dairy free"><span>Dairy free</span></label>
+            <label class="chip"><input type="checkbox" name="diet" value="Nut allergy"><span>Nut allergy</span></label>
+          </div>
+          <input type="text" id="dietOther" placeholder="Anything else we should know?" style="margin-top:10px">
+        </fieldset>
+      </div>
+
+      <div class="field">
+        <label for="msg">A message for the couple <span class="opt">(optional)</span></label>
+        <textarea id="msg" placeholder="Share your good wishes"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit" id="submitBtn">Prepare my reply</button>
+    </form>
+  </section>
+
+<style>
+.send-card{margin-top:18px;padding:40px 26px 36px;text-align:center}
+.send-card p{margin:0 0 18px;font-family:var(--serif);font-size:18px;color:var(--mauve-deep)}
+.preview{margin:0 0 20px;padding:14px;text-align:left;white-space:pre-wrap;word-break:break-word;background:#f1f3ec;border:1px solid #d9dfcc;font-size:14px;color:var(--olive)}
+.back{margin-top:16px;background:none;border:0;font:inherit;font-size:14px;color:var(--mauve-deep);text-decoration:underline;cursor:pointer}
+.send-card .copied{margin:12px 0 0;font-family:var(--body);font-size:14px;color:var(--olive)}
+</style>
+  <section class="card send-card" id="sendCard" aria-labelledby="sendTitle" hidden>
+    <h2 id="sendTitle">One last step</h2>
+    <p>Tap below to open WhatsApp with your reply ready to send. Choose the contact it is going to, then press send.</p>
+    <div class="preview" id="preview"></div>
+    <a class="btn green" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+    <button class="btn alt" type="button" id="copy">Copy my reply instead</button>
+    <p class="copied" id="copied" role="status" hidden>Copied. Paste it into a message to the family.</p>
+    <button class="back" type="button" id="back">Change my reply</button>
+  </section>
+  <section class="card send-card" id="doneCard" aria-labelledby="doneTitle" hidden>
+    <h2 id="doneTitle">Thank you</h2>
+    <p id="doneText"></p>
+    <button class="back" type="button" id="again">Send another reply</button>
+  </section>
+</main>
+
+<script>
+/* Hydrangea corners, drawn once so the page stays light and the colours stay on theme. */
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function el(parent, name, attrs){ var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+
+  var PINKS = ["#d2a5ae","#c58f9b","#e2c3c8","#b97f8d","#dcb4bb","#ecdadd","#cf9ea8"];
+  var SAGES = ["#a9b497","#97a483","#b8c2a8","#869473"];
+
+  function leaf(g, x, y, len, ang, col){
+    var h = len * 0.22;
+    var d = "M0 0 C" + len*0.3 + " " + -h + " " + len*0.75 + " " + -h + " " + len + " 0 C" + len*0.75 + " " + h + " " + len*0.3 + " " + h + " 0 0Z";
+    var l = el(g, "g", { transform: "translate(" + x + " " + y + ") rotate(" + ang + ")" });
+    el(l, "path", { d: d, fill: col, opacity: ".82" });
+    el(l, "path", { d: "M2 0 L" + len*0.92 + " 0", stroke: "#fff", "stroke-opacity": ".35", "stroke-width": ".8", fill: "none" });
+  }
+  function floret(g, x, y, s, rot, col){
+    var f = el(g, "g", { transform: "translate(" + x + " " + y + ") rotate(" + rot + ")", opacity: ".92" });
+    for (var k = 0; k < 4; k++){
+      el(f, "ellipse", { cx: 0, cy: -s*0.52, rx: s*0.5, ry: s*0.58, fill: col, transform: "rotate(" + (k*90) + ")" });
+    }
+    el(f, "circle", { cx: 0, cy: 0, r: s*0.13, fill: "#efe2cf" });
+  }
+  function cluster(g, cx, cy, R, n, seed){
+    var r = rng(seed);
+    for (var i = 0; i < n; i++){
+      var a = r() * Math.PI * 2, d = R * Math.sqrt(r());
+      floret(g, cx + Math.cos(a)*d, cy + Math.sin(a)*d*0.92, 11 + r()*8, r()*90, PINKS[Math.floor(r()*PINKS.length)]);
+    }
+  }
+  function twig(g, x1, y1, cx, cy, x2, y2, seed){
+    el(g, "path", { d: "M" + x1 + " " + y1 + " Q" + cx + " " + cy + " " + x2 + " " + y2, fill: "none", stroke: "#bfa164", "stroke-width": "1.1", "stroke-linecap": "round" });
+    var r = rng(seed);
+    for (var i = 1; i <= 5; i++){
+      var t = i / 6;
+      var px = (1-t)*(1-t)*x1 + 2*(1-t)*t*cx + t*t*x2;
+      var py = (1-t)*(1-t)*y1 + 2*(1-t)*t*cy + t*t*y2;
+      el(g, "circle", { cx: px + (r()-0.5)*6, cy: py + (r()-0.5)*6, r: 1.6 + r()*1.2, fill: "#c9ab6e", opacity: ".9" });
+    }
+  }
+  function scene(svg, build){
+    var defs = el(svg, "defs", {});
+    var f = el(defs, "filter", { id: "soft" + svg.id, x: "-5%", y: "-5%", width: "110%", height: "110%" });
+    el(f, "feGaussianBlur", { stdDeviation: "0.45" });
+    var g = el(svg, "g", { filter: "url(#soft" + svg.id + ")" });
+    build(g);
+  }
+
+  scene(document.getElementById("fTop"), function(g){
+    var L = [[30,60,70,-20],[8,95,75,10],[60,18,62,28],[120,30,56,-8],[0,30,60,-48]];
+    L.forEach(function(a,i){ leaf(g, a[0], a[1], a[2], a[3], SAGES[i % SAGES.length]); });
+    var R = [[400,50,78,200],[372,100,70,160],[330,10,64,150],[270,22,58,188],[400,12,60,225]];
+    R.forEach(function(a,i){ leaf(g, a[0], a[1], a[2], a[3], SAGES[(i+1) % SAGES.length]); });
+    twig(g, 0, 118, 60, 70, 142, 62, 7);
+    twig(g, 400, 128, 340, 80, 262, 70, 11);
+    cluster(g, 44, 52, 52, 26, 3);
+    cluster(g, 352, 46, 58, 30, 5);
+    cluster(g, 128, 4, 30, 9, 9);
+    cluster(g, 292, 8, 26, 8, 13);
+    leaf(g, 96, 78, 46, 24, SAGES[2]);
+    leaf(g, 316, 90, 46, 160, SAGES[0]);
+  });
+
+  scene(document.getElementById("fBottom"), function(g){
+    var L = [[400,96,80,196],[380,130,70,230],[330,126,62,200],[0,100,70,-24],[10,130,62,-52]];
+    L.forEach(function(a,i){ leaf(g, a[0], a[1], a[2], a[3], SAGES[i % SAGES.length]); });
+    twig(g, 400, 40, 350, 90, 270, 112, 17);
+    twig(g, 0, 56, 50, 100, 120, 118, 19);
+    cluster(g, 360, 112, 52, 24, 21);
+    cluster(g, 36, 120, 42, 17, 23);
+    cluster(g, 292, 132, 24, 7, 27);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // SETTINGS. See README.md for how to fill these in.
+  var WHATSAPP_NUMBER = "";  // Digits only, international format, e.g. 353871234567. Empty lets the guest choose the contact.
+  var SUBMIT_URL = "";       // Google Apps Script web app URL, or Cloudflare Worker URL. Empty means WhatsApp only.
+  var SUBMIT_TYPE = "sheet"; // "sheet" for Apps Script (Google Sheet), "worker" for the GitHub repo option.
+
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("rsvp"), yesOnly = $("yesOnly"), err = $("err"), btn = $("submitBtn");
+  var count = 1;
+
+  if (SUBMIT_URL){
+    btn.textContent = "Send my reply";
+    $("lede").textContent = "It takes a minute. Your reply goes straight to Michael and Geraldine.";
+  }
+
+  function attend(){
+    var r = form.querySelector('input[name=attend]:checked');
+    return r ? r.value : "";
+  }
+  function setCount(n){
+    count = Math.max(1, Math.min(10, n));
+    $("count").textContent = count;
+  }
+  $("minus").addEventListener("click", function(){ setCount(count - 1); });
+  $("plus").addEventListener("click", function(){ setCount(count + 1); });
+  form.addEventListener("change", function(){ yesOnly.hidden = attend() !== "yes"; });
+
+  function showErr(t){ err.textContent = t; err.hidden = false; }
+  function show(id){
+    ["formCard","sendCard","doneCard"].forEach(function(c){ $(c).hidden = c !== id; });
+    window.scrollTo(0, 0);
+  }
+
+  function collect(){
+    var a = attend();
+    var diet = Array.prototype.map.call(form.querySelectorAll('input[name=diet]:checked'), function(i){ return i.value; });
+    var other = $("dietOther").value.trim();
+    if (other) diet.push(other);
+    return {
+      name: $("name").value.trim(),
+      attending: a === "yes" ? "Joyfully accepts" : "Regretfully declines",
+      count: a === "yes" ? count : 0,
+      names: a === "yes" ? $("party").value.trim().replace(/\n+/g, ", ") : "",
+      diet: a === "yes" ? (diet.length ? diet.join(", ") : "None") : "",
+      message: $("msg").value.trim(),
+      website: $("website").value
+    };
+  }
+
+  function buildMessage(d){
+    var lines = ["RSVP for Michael and Geraldine's wedding, 12 June 2027", ""];
+    lines.push("Reply: " + d.attending);
+    lines.push("From: " + d.name);
+    if (d.count){
+      lines.push("Number attending: " + d.count);
+      if (d.names) lines.push("Names: " + d.names);
+      lines.push("Dietary needs: " + d.diet);
+    }
+    if (d.message) lines.push("", "Message: " + d.message);
+    return lines.join("\n");
+  }
+
+  function showWhatsApp(d, failed){
+    var text = buildMessage(d);
+    $("sendTitle").textContent = failed ? "Send it on WhatsApp" : "One last step";
+    $("preview").textContent = text;
+    $("wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    $("copied").hidden = true;
+    show("sendCard");
+  }
+
+  function post(d){
+    var opts = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) };
+    if (SUBMIT_TYPE === "sheet"){
+      opts.mode = "no-cors"; // Apps Script does not answer cross-site pages, the row is still saved.
+      return fetch(SUBMIT_URL, opts);
+    }
+    return fetch(SUBMIT_URL, opts).then(function(r){ if (!r.ok) throw new Error("rejected"); });
+  }
+
+  function thanks(d){
+    var first = d.name.split(" ")[0];
+    $("doneText").textContent = d.count
+      ? "Thank you, " + first + ". Your reply has been received and we cannot wait to celebrate with you."
+      : "Thank you for letting us know, " + first + ". You will be missed.";
+    show("doneCard");
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    err.hidden = true;
+    if (!attend()) return showErr("Please choose whether you can come.");
+    if (!$("name").value.trim()) return showErr("Please add your name.");
+    if (attend() === "yes" && !$("party").value.trim()) return showErr("Please list the names of everyone attending.");
+    var d = collect();
+    if (d.website) return thanks(d); // a bot filled the hidden field, drop it quietly
+    if (!SUBMIT_URL) return showWhatsApp(d, false);
+    btn.disabled = true; btn.textContent = "Sending...";
+    post(d).then(function(){
+      btn.disabled = false; btn.textContent = "Send my reply";
+      thanks(d);
+    }, function(){
+      btn.disabled = false; btn.textContent = "Send my reply";
+      showWhatsApp(d, true);
+    });
+  });
+
+  $("copy").addEventListener("click", function(){
+    var text = $("preview").textContent;
+    function done(){ $("copied").hidden = false; }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (x) { fallback(); }
+    function fallback(){
+      var range = document.createRange();
+      range.selectNodeContents($("preview"));
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      try { if (document.execCommand("copy")) done(); } catch (y) {}
+    }
+  });
+
+  $("back").addEventListener("click", function(){ show("formCard"); });
+  $("again").addEventListener("click", function(){
+    form.reset(); yesOnly.hidden = true; setCount(1); show("formCard");
+  });
+})();
+</script>
+</body>
+</html>
